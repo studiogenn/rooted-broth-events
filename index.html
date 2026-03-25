@@ -1,0 +1,3272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rooted Broth - Event Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+/* ============================================
+   ROOTED BROTH EVENT TRACKER - STYLES
+   ============================================ */
+
+:root {
+  --bg: #f7f5f0;
+  --bg-card: #ffffff;
+  --bg-card-hover: #faf8f5;
+  --bg-sidebar: #fefdfb;
+  --bg-input: #f2f0eb;
+  --border: #e2ddd4;
+  --border-hover: #c9c2b6;
+  --text: #2c2418;
+  --text-secondary: #5e5545;
+  --text-muted: #9a917e;
+  --accent: #8b7355;
+  --accent-light: #6e5a3e;
+  --accent-glow: rgba(139, 115, 85, 0.1);
+  --green: #3d7a40;
+  --green-light: #4a8f4d;
+  --green-bg: rgba(61, 122, 64, 0.08);
+  --orange: #b87230;
+  --orange-bg: rgba(184, 114, 48, 0.08);
+  --red: #b84a4a;
+  --red-bg: rgba(184, 74, 74, 0.08);
+  --blue: #3e6ab5;
+  --blue-bg: rgba(62, 106, 181, 0.08);
+  --purple: #6e52a0;
+  --purple-bg: rgba(110, 82, 160, 0.08);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-lg: 16px;
+  --shadow: 0 2px 12px rgba(44, 36, 24, 0.06);
+  --shadow-lg: 0 8px 32px rgba(44, 36, 24, 0.1);
+  --transition: 0.2s ease;
+  --sidebar-width: 260px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+}
+
+/* ============================================
+   LAYOUT
+   ============================================ */
+
+#app {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: var(--sidebar-width);
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  z-index: 100;
+  transition: transform var(--transition);
+}
+
+.main-content {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  min-height: 100vh;
+}
+
+/* ============================================
+   SIDEBAR
+   ============================================ */
+
+.sidebar-header {
+  padding: 24px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon {
+  font-size: 28px;
+}
+
+.logo h1 {
+  font-size: 18px;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+
+.logo-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 2px;
+}
+
+.sidebar-nav {
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-family: inherit;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition);
+  text-align: left;
+}
+
+.nav-btn:hover {
+  background: var(--accent-glow);
+  color: var(--text);
+}
+
+.nav-btn.active {
+  background: var(--accent-glow);
+  color: var(--accent-light);
+  font-weight: 500;
+}
+
+.sidebar-footer {
+  padding: 16px 20px;
+  border-top: 1px solid var(--border);
+}
+
+.team-section h3 {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+}
+
+.team-member {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: white;
+}
+
+.avatar-d { background: var(--accent); }
+.avatar-y { background: var(--green); }
+
+.sync-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 16px;
+  margin-top: 16px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-family: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.sync-btn:hover {
+  background: var(--accent-light);
+}
+
+/* ============================================
+   TOP BAR
+   ============================================ */
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 32px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 4px;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 16px;
+  flex: 1;
+  max-width: 400px;
+  transition: border-color var(--transition);
+}
+
+.search-bar:focus-within {
+  border-color: var(--accent);
+}
+
+.search-bar svg {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.search-bar input {
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 14px;
+  font-family: inherit;
+  width: 100%;
+  outline: none;
+}
+
+.search-bar input::placeholder {
+  color: var(--text-muted);
+}
+
+.top-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.filter-group {
+  display: flex;
+  gap: 8px;
+}
+
+.filter-group select {
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  outline: none;
+  transition: border-color var(--transition);
+}
+
+.filter-group select:hover,
+.filter-group select:focus {
+  border-color: var(--accent);
+}
+
+/* ============================================
+   VIEWS
+   ============================================ */
+
+.view {
+  display: none;
+  padding: 32px;
+}
+
+.view.active {
+  display: block;
+}
+
+.view-header {
+  margin-bottom: 28px;
+}
+
+.view-header h2 {
+  font-size: 28px;
+  letter-spacing: -0.02em;
+}
+
+.view-subtitle {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+/* ============================================
+   DASHBOARD
+   ============================================ */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  text-align: center;
+  transition: all var(--transition);
+}
+
+.stat-card:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-2px);
+}
+
+.stat-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.stat-attending .stat-number { color: var(--green); }
+.stat-upcoming .stat-number { color: var(--orange); }
+.stat-markets .stat-number { color: var(--blue); }
+
+.stat-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.dash-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+
+.dash-section h3 {
+  font-size: 16px;
+  margin-bottom: 16px;
+  color: var(--text);
+}
+
+.event-mini-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.event-mini-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.event-mini-item:hover {
+  background: var(--bg-card-hover);
+}
+
+.event-mini-date {
+  background: var(--accent-glow);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  text-align: center;
+  min-width: 48px;
+}
+
+.event-mini-date .month {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent-light);
+}
+
+.event-mini-date .day {
+  font-size: 18px;
+  font-weight: 700;
+  font-family: 'Playfair Display', serif;
+  color: var(--text);
+}
+
+.event-mini-info h4 {
+  font-size: 13px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.event-mini-info p {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* ============================================
+   EVENTS GRID
+   ============================================ */
+
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 16px;
+}
+
+.event-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  cursor: pointer;
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.event-card:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.event-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.event-card-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 100px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.tag-networking { background: var(--purple-bg); color: var(--purple); }
+.tag-market { background: var(--green-bg); color: var(--green); }
+.tag-expo { background: var(--blue-bg); color: var(--blue); }
+.tag-pitch { background: var(--orange-bg); color: var(--orange); }
+.tag-conference { background: var(--accent-glow); color: var(--accent-light); }
+.tag-popup { background: var(--red-bg); color: var(--red); }
+
+.tag-for {
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 100px;
+  background: rgba(255,255,255,0.05);
+  color: var(--text-muted);
+}
+
+.event-card h3 {
+  font-size: 16px;
+  margin-bottom: 8px;
+  line-height: 1.3;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+}
+
+.event-card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.event-card-meta span {
+  font-size: 12px;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.event-card-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.event-card-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.attend-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-family: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-secondary);
+}
+
+.attend-btn:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.attend-btn.active {
+  background: var(--green-bg);
+  border-color: var(--green);
+  color: var(--green-light);
+}
+
+.link-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-family: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+.link-btn:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.attending-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: var(--green);
+  color: white;
+  font-size: 10px;
+  padding: 4px 12px;
+  border-radius: 0 var(--radius) 0 var(--radius-sm);
+  font-weight: 500;
+}
+
+.applied-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: var(--blue);
+  color: white;
+  font-size: 10px;
+  padding: 4px 12px;
+  border-radius: 0 var(--radius) 0 var(--radius-sm);
+  font-weight: 500;
+}
+
+.applied-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-family: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-secondary);
+}
+
+.applied-btn:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.applied-btn.active {
+  background: var(--blue-bg);
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.applied-btn-modal.active {
+  background: var(--blue-bg);
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.applied-btn-modal:not(.active):hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+/* ============================================
+   ATTENDING FILTERS
+   ============================================ */
+
+.attending-filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.pill-btn {
+  padding: 6px 16px;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.pill-btn:hover { border-color: var(--accent); color: var(--text); }
+
+.pill-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+
+/* ============================================
+   CALENDAR
+   ============================================ */
+
+.calendar-nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.cal-nav-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+}
+
+.cal-nav-btn:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+#calendar-month-label {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 500;
+  min-width: 180px;
+  text-align: center;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-top: 24px;
+}
+
+.cal-header {
+  background: var(--bg-sidebar);
+  padding: 12px 8px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.cal-day {
+  background: var(--bg-card);
+  padding: 8px;
+  min-height: 100px;
+  position: relative;
+  transition: background var(--transition);
+}
+
+.cal-day:hover { background: var(--bg-card-hover); }
+
+.cal-day.other-month { opacity: 0.3; }
+.cal-day.today { background: var(--accent-glow); }
+
+.cal-day-number {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+
+.cal-day.today .cal-day-number {
+  color: var(--accent-light);
+  font-weight: 700;
+}
+
+.cal-event-dot {
+  display: block;
+  padding: 2px 6px;
+  margin-bottom: 2px;
+  font-size: 10px;
+  border-radius: 3px;
+  color: white;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: opacity var(--transition);
+}
+
+.cal-event-dot:hover { opacity: 0.8; }
+
+.cal-event-dot.cat-networking { background: var(--purple); }
+.cal-event-dot.cat-market { background: var(--green); }
+.cal-event-dot.cat-expo { background: var(--blue); }
+.cal-event-dot.cat-pitch { background: var(--orange); }
+.cal-event-dot.cat-conference { background: var(--accent); }
+.cal-event-dot.cat-popup { background: var(--red); }
+
+/* ============================================
+   ADD EVENT FORM
+   ============================================ */
+
+.add-event-form {
+  max-width: 700px;
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.form-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group.full {
+  flex: 1 0 100%;
+}
+
+.form-group label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color var(--transition);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--accent);
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.submit-btn {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 12px 32px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+  margin-top: 8px;
+}
+
+.submit-btn:hover {
+  background: var(--accent-light);
+  transform: translateY(-1px);
+}
+
+/* ============================================
+   MODAL
+   ============================================ */
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(44, 36, 24, 0.4);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+}
+
+.modal.open {
+  display: flex;
+}
+
+.modal-content {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  width: 90%;
+  max-width: 600px;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 32px;
+  position: relative;
+  box-shadow: var(--shadow-lg);
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 24px;
+  cursor: pointer;
+  transition: color var(--transition);
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-close:hover { color: var(--text); }
+
+.modal-event-name {
+  font-size: 22px;
+  margin-bottom: 16px;
+  padding-right: 40px;
+}
+
+.modal-section {
+  margin-bottom: 20px;
+}
+
+.modal-section h4 {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+}
+
+.modal-section p,
+.modal-section a {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.modal-section a {
+  color: var(--accent-light);
+  text-decoration: none;
+}
+
+.modal-section a:hover {
+  text-decoration: underline;
+}
+
+.modal-attend-section {
+  display: flex;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.modal-attend-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-family: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-secondary);
+}
+
+.modal-attend-btn:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.modal-attend-btn.active {
+  background: var(--green-bg);
+  border-color: var(--green);
+  color: var(--green-light);
+}
+
+.modal-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-family: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition);
+  border: none;
+  background: var(--accent);
+  color: white;
+  text-decoration: none;
+  margin-top: 12px;
+}
+
+.modal-link-btn:hover {
+  background: var(--accent-light);
+}
+
+.modal-gcal-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-family: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-secondary);
+  text-decoration: none;
+  margin-top: 12px;
+  margin-left: 8px;
+}
+
+.modal-gcal-btn:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+/* ============================================
+   TOAST
+   ============================================ */
+
+.toast {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  background: var(--bg-card);
+  border: 1px solid var(--green);
+  color: var(--text);
+  padding: 14px 24px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  box-shadow: var(--shadow-lg);
+  transform: translateY(120%);
+  opacity: 0;
+  transition: all 0.3s ease;
+  z-index: 300;
+}
+
+.toast.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* ============================================
+   SCROLLBAR
+   ============================================ */
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-hover); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* ============================================
+   DISCOVER EVENTS BUTTON & PANEL
+   ============================================ */
+
+.discover-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 16px;
+  margin-top: 8px;
+  background: var(--green);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-family: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.discover-btn:hover {
+  background: var(--green-light);
+}
+
+.discover-panel {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  width: 90%;
+  max-width: 640px;
+  max-height: 80vh;
+  overflow-y: auto;
+  padding: 32px;
+  z-index: 210;
+  box-shadow: var(--shadow-lg);
+}
+
+.discover-panel.open { display: block; }
+
+.discover-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(44, 36, 24, 0.4);
+  z-index: 205;
+  backdrop-filter: blur(4px);
+}
+
+.discover-overlay.open { display: block; }
+
+.discover-panel h3 {
+  font-size: 20px;
+  margin-bottom: 4px;
+}
+
+.discover-panel .subtitle {
+  color: var(--text-muted);
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.discover-sources {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.discover-source-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  color: var(--text);
+  transition: all var(--transition);
+}
+
+.discover-source-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow);
+}
+
+.discover-source-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.discover-source-info h4 {
+  font-size: 14px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.discover-source-info p {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.discover-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.discover-close:hover { color: var(--text); }
+
+.discover-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 16px 0;
+}
+
+.discover-tip {
+  background: var(--accent-glow);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.discover-tip strong {
+  color: var(--text);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 1024px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .dashboard-grid { grid-template-columns: 1fr; }
+  .filter-group { flex-wrap: wrap; }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+  .sidebar.open {
+    transform: translateX(0);
+  }
+  .main-content {
+    margin-left: 0;
+  }
+  .menu-toggle {
+    display: block;
+  }
+  .view {
+    padding: 20px 16px;
+  }
+  .top-bar {
+    padding: 12px 16px;
+  }
+  .events-grid {
+    grid-template-columns: 1fr;
+  }
+  .form-row {
+    flex-direction: column;
+  }
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .cal-day {
+    min-height: 60px;
+    padding: 4px;
+  }
+  .cal-day-number { font-size: 10px; }
+  .cal-event-dot { font-size: 8px; padding: 1px 4px; }
+}
+
+@media (max-width: 480px) {
+  .stats-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .stat-card { padding: 16px; }
+  .stat-number { font-size: 28px; }
+}
+
+/* ============================================
+   EMPTY STATE
+   ============================================ */
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-muted);
+}
+
+.empty-state svg {
+  margin-bottom: 16px;
+  opacity: 0.3;
+}
+
+.empty-state h3 {
+  font-size: 18px;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.empty-state p {
+  font-size: 14px;
+}
+  </style>
+</head>
+<body>
+  <div id="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <span class="logo-icon">&#x1F33F;</span>
+          <div>
+            <h1>Rooted Broth</h1>
+            <p class="logo-sub">Event Tracker</p>
+          </div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="nav-btn active" data-view="dashboard" onclick="switchView('dashboard')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          Dashboard
+        </button>
+        <button class="nav-btn" data-view="events" onclick="switchView('events')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          All Events
+        </button>
+        <button class="nav-btn" data-view="attending" onclick="switchView('attending')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          Attending
+        </button>
+        <button class="nav-btn" data-view="calendar" onclick="switchView('calendar')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/></svg>
+          Calendar
+        </button>
+        <button class="nav-btn" data-view="add" onclick="switchView('add')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          Add Event
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="team-section">
+          <h3>Team</h3>
+          <div class="team-member">
+            <div class="avatar avatar-d">D</div>
+            <span>Danielle</span>
+          </div>
+          <div class="team-member">
+            <div class="avatar avatar-y">Y</div>
+            <span>Yasmeen</span>
+          </div>
+        </div>
+        <button class="sync-btn" onclick="exportAllToCalendar()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          Sync to Google Calendar
+        </button>
+        <button class="discover-btn" onclick="openDiscoverPanel()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+          Discover New Events
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="top-bar">
+        <button class="menu-toggle" onclick="toggleSidebar()">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="search-bar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="searchInput" placeholder="Search events..." oninput="handleSearch(this.value)">
+        </div>
+        <div class="top-bar-actions">
+          <div class="filter-group">
+            <select id="categoryFilter" onchange="applyFilters()">
+              <option value="all">All Categories</option>
+              <option value="networking">Networking</option>
+              <option value="market">Markets & Fairs</option>
+              <option value="expo">Expos & Trade Shows</option>
+              <option value="pitch">Pitch Competitions</option>
+              <option value="conference">Conferences</option>
+              <option value="popup">Pop-ups</option>
+            </select>
+            <select id="locationFilter" onchange="applyFilters()">
+              <option value="all">All Locations</option>
+              <option value="nyc">NYC</option>
+              <option value="national">National</option>
+            </select>
+            <select id="forFilter" onchange="applyFilters()">
+              <option value="all">For: Everyone</option>
+              <option value="rooted-broth">Rooted Broth</option>
+              <option value="personal">Personal/Networking</option>
+              <option value="both">Both</option>
+            </select>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dashboard View -->
+      <section id="view-dashboard" class="view active">
+        <div class="view-header">
+          <h2>Dashboard</h2>
+          <p class="view-subtitle">Your event overview at a glance</p>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number" id="stat-total">0</div>
+            <div class="stat-label">Total Events</div>
+          </div>
+          <div class="stat-card stat-attending">
+            <div class="stat-number" id="stat-attending">0</div>
+            <div class="stat-label">Attending</div>
+          </div>
+          <div class="stat-card stat-upcoming">
+            <div class="stat-number" id="stat-upcoming">0</div>
+            <div class="stat-label">Upcoming This Month</div>
+          </div>
+          <div class="stat-card stat-markets">
+            <div class="stat-number" id="stat-markets">0</div>
+            <div class="stat-label">Markets & Fairs</div>
+          </div>
+        </div>
+        <div class="dashboard-grid">
+          <div class="dash-section">
+            <h3>Upcoming Events</h3>
+            <div id="upcoming-events-list" class="event-mini-list"></div>
+          </div>
+          <div class="dash-section">
+            <h3>Attending Soon</h3>
+            <div id="attending-soon-list" class="event-mini-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- All Events View -->
+      <section id="view-events" class="view">
+        <div class="view-header">
+          <h2>All Events</h2>
+          <p class="view-subtitle" id="events-count">Loading events...</p>
+        </div>
+        <div id="events-grid" class="events-grid"></div>
+      </section>
+
+      <!-- Attending View -->
+      <section id="view-attending" class="view">
+        <div class="view-header">
+          <h2>Attending</h2>
+          <p class="view-subtitle">Events you and Yasmeen are going to</p>
+        </div>
+        <div class="attending-filters">
+          <button class="pill-btn active" onclick="filterAttending('all', this)">All</button>
+          <button class="pill-btn" onclick="filterAttending('danielle', this)">Danielle</button>
+          <button class="pill-btn" onclick="filterAttending('yasmeen', this)">Yasmeen</button>
+          <button class="pill-btn" onclick="filterAttending('both', this)">Both</button>
+        </div>
+        <div id="attending-grid" class="events-grid"></div>
+      </section>
+
+      <!-- Calendar View -->
+      <section id="view-calendar" class="view">
+        <div class="view-header">
+          <h2>Calendar</h2>
+          <div class="calendar-nav">
+            <button onclick="changeMonth(-1)" class="cal-nav-btn">&larr;</button>
+            <span id="calendar-month-label"></span>
+            <button onclick="changeMonth(1)" class="cal-nav-btn">&rarr;</button>
+          </div>
+        </div>
+        <div id="calendar-grid" class="calendar-grid"></div>
+      </section>
+
+      <!-- Add Event View -->
+      <section id="view-add" class="view">
+        <div class="view-header">
+          <h2>Add New Event</h2>
+          <p class="view-subtitle">Manually add an event to your tracker</p>
+        </div>
+        <form id="add-event-form" class="add-event-form" onsubmit="handleAddEvent(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Event Name *</label>
+              <input type="text" name="name" required placeholder="e.g. Natural Products Expo East">
+            </div>
+            <div class="form-group">
+              <label>Category *</label>
+              <select name="category" required>
+                <option value="">Select...</option>
+                <option value="networking">Networking</option>
+                <option value="market">Markets & Fairs</option>
+                <option value="expo">Expos & Trade Shows</option>
+                <option value="pitch">Pitch Competitions</option>
+                <option value="conference">Conferences</option>
+                <option value="popup">Pop-ups</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Start Date *</label>
+              <input type="date" name="startDate" required>
+            </div>
+            <div class="form-group">
+              <label>End Date</label>
+              <input type="date" name="endDate">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Location *</label>
+              <input type="text" name="location" required placeholder="e.g. Javits Center, NYC">
+            </div>
+            <div class="form-group">
+              <label>Region</label>
+              <select name="region">
+                <option value="nyc">NYC</option>
+                <option value="national">National</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group full">
+              <label>Website / Sign Up Link</label>
+              <input type="url" name="url" placeholder="https://...">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group full">
+              <label>Description</label>
+              <textarea name="description" rows="3" placeholder="Brief description of the event..."></textarea>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>For</label>
+              <select name="for">
+                <option value="both">Both (Rooted Broth + Personal)</option>
+                <option value="rooted-broth">Rooted Broth</option>
+                <option value="personal">Personal/Networking</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Cost</label>
+              <input type="text" name="cost" placeholder="e.g. Free, $50, $500">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Application Deadline</label>
+              <input type="date" name="deadline">
+            </div>
+            <div class="form-group">
+              <label>Recurring?</label>
+              <select name="recurring">
+                <option value="">One-time</option>
+                <option value="weekly">Weekly</option>
+                <option value="biweekly">Bi-weekly</option>
+                <option value="monthly">Monthly</option>
+                <option value="annual">Annual</option>
+                <option value="seasonal">Seasonal</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group full">
+              <label>Notes</label>
+              <textarea name="notes" rows="2" placeholder="Any additional notes..."></textarea>
+            </div>
+          </div>
+          <button type="submit" class="submit-btn">Add Event</button>
+        </form>
+      </section>
+    </main>
+
+    <!-- Event Detail Modal -->
+    <div id="event-modal" class="modal" onclick="if(event.target===this)closeModal()">
+      <div class="modal-content">
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+        <div id="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Discover Panel -->
+    <div id="discover-overlay" class="discover-overlay" onclick="closeDiscoverPanel()"></div>
+    <div id="discover-panel" class="discover-panel">
+      <button class="discover-close" onclick="closeDiscoverPanel()">&times;</button>
+      <h3>Discover New Events</h3>
+      <p class="subtitle">Find upcoming events to add to your tracker. Click any source below to browse, then use "Add Event" to save ones you like.</p>
+
+      <div class="discover-sources">
+        <a class="discover-source-card" href="https://www.eventbrite.com/d/ny--new-york/cpg-food-beverage/" target="_blank" rel="noopener">
+          <div class="discover-source-icon" style="background:var(--orange-bg);color:var(--orange);">&#127915;</div>
+          <div class="discover-source-info">
+            <h4>Eventbrite - CPG & Food Events NYC</h4>
+            <p>Browse upcoming CPG, food & beverage, and startup events with ticket links</p>
+          </div>
+        </a>
+        <a class="discover-source-card" href="https://www.eventbrite.com/d/ny--new-york/ai-networking/" target="_blank" rel="noopener">
+          <div class="discover-source-icon" style="background:var(--purple-bg);color:var(--purple);">&#129302;</div>
+          <div class="discover-source-info">
+            <h4>Eventbrite - AI & Tech Networking NYC</h4>
+            <p>AI meetups, tech networking mixers, and startup events in NYC</p>
+          </div>
+        </a>
+        <a class="discover-source-card" href="https://www.meetup.com/find/?keywords=startup+networking&location=New+York%2C+NY" target="_blank" rel="noopener">
+          <div class="discover-source-icon" style="background:var(--red-bg);color:var(--red);">&#129309;</div>
+          <div class="discover-source-info">
+            <h4>Meetup - Startup & Entrepreneur Groups NYC</h4>
+            <p>Free and low-cost networking meetups, pitch nights, and workshops</p>
+          </div>
+        </a>
+        <a class="discover-source-card" href="https://www.meetup.com/find/?keywords=food+entrepreneur&location=New+York%2C+NY" target="_blank" rel="noopener">
+          <div class="discover-source-icon" style="background:var(--green-bg);color:var(--green);">&#127860;</div>
+          <div class="discover-source-info">
+            <h4>Meetup - Food Entrepreneur Groups NYC</h4>
+            <p>Food startup meetups, vendor networking, and CPG founder groups</p>
+          </div>
+        </a>
+        <a class="discover-source-card" href="https://lu.ma/nyc" target="_blank" rel="noopener">
+          <div class="discover-source-icon" style="background:var(--blue-bg);color:var(--blue);">&#10024;</div>
+          <div class="discover-source-info">
+            <h4>Luma - NYC Tech & Startup Events</h4>
+            <p>Curated founder events, AI dinners, demo days, and pitch nights on Luma</p>
+          </div>
+        </a>
+        <a class="discover-source-card" href="https://www.garysguide.com/events?region=nyc" target="_blank" rel="noopener">
+          <div class="discover-source-icon" style="background:var(--accent-glow);color:var(--accent);">&#128218;</div>
+          <div class="discover-source-info">
+            <h4>Gary's Guide - NYC Events Calendar</h4>
+            <p>THE definitive NYC tech/startup calendar. 20-50+ events listed per week</p>
+          </div>
+        </a>
+        <a class="discover-source-card" href="https://www.startupcpg.com/events" target="_blank" rel="noopener">
+          <div class="discover-source-icon" style="background:var(--green-bg);color:var(--green);">&#127793;</div>
+          <div class="discover-source-info">
+            <h4>Startup CPG - Industry Events</h4>
+            <p>CPG-specific pitch events, demo days, buyer meetups, and conferences</p>
+          </div>
+        </a>
+        <a class="discover-source-card" href="https://www.naturallyny.com/events" target="_blank" rel="noopener">
+          <div class="discover-source-icon" style="background:var(--green-bg);color:var(--green);">&#127807;</div>
+          <div class="discover-source-info">
+            <h4>Naturally New York - CPG Events</h4>
+            <p>NYC natural products community events, happy hours, and pitch nights</p>
+          </div>
+        </a>
+      </div>
+
+      <hr class="discover-divider">
+
+      <div class="discover-tip">
+        <strong>&#128161; Tip:</strong> Check these weekly! When you find an event you want to track, click <strong>"Add Event"</strong> in the sidebar to save it with the signup link, date, and details. Your custom events are saved automatically.
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <script>
+/* ============================================
+   ROOTED BROTH EVENT TRACKER - EVENTS DATA
+   Last updated: March 25, 2026
+
+   Categories: networking, market, expo, pitch, conference, popup
+   Regions: nyc, national
+   For: rooted-broth, personal, both
+   ============================================ */
+
+const EVENTS_DATA = [
+
+  // =============================================
+  // NYC NETWORKING - SPECIFIC INDIVIDUAL EVENTS
+  // =============================================
+
+  {
+    id: 'nyc-tech-week-2026',
+    name: 'NYC Tech Week 2026',
+    category: 'networking',
+    startDate: '2026-06-01',
+    endDate: '2026-06-05',
+    location: 'Various venues across NYC',
+    region: 'nyc',
+    url: 'https://www.nyctechweek.com/',
+    description: 'Week-long festival of tech events, panels, parties, and networking across NYC. Hundreds of events including AI demos, founder dinners, investor meetups, and industry-specific programming.',
+    for: 'personal',
+    cost: 'Varies by event (many free)',
+    recurring: 'Annual'
+  },
+  {
+    id: 'startup-grind-nyc-apr',
+    name: 'Startup Grind NYC - April Fireside Chat',
+    category: 'networking',
+    startDate: '2026-04-14',
+    location: 'WeWork, Midtown, NYC',
+    region: 'nyc',
+    url: 'https://www.startupgrind.com/new-york/',
+    description: 'Monthly fireside chat with a successful founder. Powered by Google for Startups. Includes networking mixer after the talk. Great for meeting other NYC founders.',
+    for: 'personal',
+    cost: 'Free',
+    recurring: 'Monthly'
+  },
+  {
+    id: 'startup-grind-nyc-may',
+    name: 'Startup Grind NYC - May Fireside Chat',
+    category: 'networking',
+    startDate: '2026-05-12',
+    location: 'WeWork, Midtown, NYC',
+    region: 'nyc',
+    url: 'https://www.startupgrind.com/new-york/',
+    description: 'Monthly fireside chat with a successful founder. Powered by Google for Startups. Networking mixer included.',
+    for: 'personal',
+    cost: 'Free',
+    recurring: 'Monthly'
+  },
+  {
+    id: 'nyc-ai-meetup-apr',
+    name: 'NYC AI & Machine Learning Meetup - April',
+    category: 'networking',
+    startDate: '2026-04-16',
+    location: 'Google NYC, 111 8th Ave, Chelsea',
+    region: 'nyc',
+    url: 'https://www.meetup.com/NYC-Artificial-Intelligence-Machine-Learning/',
+    description: 'Monthly meetup with 10,000+ members. Presentations on latest AI/ML research, demos, and networking. One of the largest AI communities in the world.',
+    for: 'personal',
+    cost: 'Free',
+    recurring: 'Monthly'
+  },
+  {
+    id: 'nyc-ai-meetup-may',
+    name: 'NYC AI & Machine Learning Meetup - May',
+    category: 'networking',
+    startDate: '2026-05-21',
+    location: 'Google NYC, 111 8th Ave, Chelsea',
+    region: 'nyc',
+    url: 'https://www.meetup.com/NYC-Artificial-Intelligence-Machine-Learning/',
+    description: 'Monthly AI/ML meetup. Presentations, demos, and networking with NYC AI community.',
+    for: 'personal',
+    cost: 'Free',
+    recurring: 'Monthly'
+  },
+  {
+    id: 'ny-entrepreneurs-apr',
+    name: 'NY Entrepreneurs & Startup Network - April Mixer',
+    category: 'networking',
+    startDate: '2026-04-09',
+    location: 'Midtown Manhattan (check Meetup for venue)',
+    region: 'nyc',
+    url: 'https://www.meetup.com/ny-entrepreneurs/',
+    description: 'Networking mixer for NYC entrepreneurs. 50-100 attendees. Casual format with drink specials. Great for making new connections quickly.',
+    for: 'personal',
+    cost: 'Free',
+    recurring: 'Monthly'
+  },
+  {
+    id: 'ny-entrepreneurs-may',
+    name: 'NY Entrepreneurs Pitch Night - May',
+    category: 'pitch',
+    startDate: '2026-05-07',
+    location: 'Midtown Manhattan (check Meetup for venue)',
+    region: 'nyc',
+    url: 'https://www.meetup.com/ny-entrepreneurs/',
+    description: 'Monthly pitch night where 5-6 startups present to the group. Audience feedback and networking after. Good low-stakes pitch practice.',
+    for: 'both',
+    cost: 'Free',
+    recurring: 'Monthly'
+  },
+  {
+    id: 'founders-network-apr',
+    name: 'Founders Network NYC - April Dinner',
+    category: 'networking',
+    startDate: '2026-04-22',
+    location: 'Private venue, NYC (members only)',
+    region: 'nyc',
+    url: 'https://foundersnetwork.com/events/',
+    description: 'Curated dinner for 20-30 tech founders. Peer advisory, warm intros to investors. Application-based membership required.',
+    for: 'personal',
+    cost: 'Membership required ($100/mo)',
+    recurring: 'Monthly'
+  },
+  {
+    id: 'ga-ai-workshop-apr',
+    name: 'General Assembly: AI for Business Owners Workshop',
+    category: 'networking',
+    startDate: '2026-04-15',
+    location: 'General Assembly, 10 E 21st St, Flatiron, NYC',
+    region: 'nyc',
+    url: 'https://generalassemb.ly/locations/new-york-city',
+    description: '2-hour workshop on practical AI tools for small business. Covers ChatGPT for marketing, AI for ops, and automation. Networking after.',
+    for: 'both',
+    cost: '$40',
+    recurring: ''
+  },
+  {
+    id: 'ga-marketing-may',
+    name: 'General Assembly: Growth Marketing for Startups',
+    category: 'networking',
+    startDate: '2026-05-06',
+    location: 'General Assembly, 10 E 21st St, Flatiron, NYC',
+    region: 'nyc',
+    url: 'https://generalassemb.ly/locations/new-york-city',
+    description: 'Evening workshop on growth marketing strategies for startups. Covers acquisition channels, retention, and measurement. Q&A and networking.',
+    for: 'both',
+    cost: '$40',
+    recurring: ''
+  },
+  {
+    id: 'naturally-ny-apr',
+    name: 'Naturally New York - CPG Founder Happy Hour (April)',
+    category: 'networking',
+    startDate: '2026-04-23',
+    location: 'TBD bar/restaurant, Manhattan',
+    region: 'nyc',
+    url: 'https://www.naturallyny.com/events',
+    description: 'Monthly happy hour for NYC natural products CPG founders. Meet other brand founders, share retail tips, discuss distributor relationships. THE community for brands like Rooted Broth.',
+    for: 'rooted-broth',
+    cost: '$25',
+    recurring: 'Monthly'
+  },
+  {
+    id: 'naturally-ny-may',
+    name: 'Naturally New York - Brand Showcase & Pitch Night (May)',
+    category: 'pitch',
+    startDate: '2026-05-28',
+    location: 'TBD venue, Manhattan',
+    region: 'nyc',
+    url: 'https://www.naturallyny.com/events',
+    description: 'Quarterly pitch night where 6-8 emerging CPG brands present to a panel of buyers, investors, and mentors. Apply to pitch or attend to network.',
+    for: 'rooted-broth',
+    cost: '$50',
+    recurring: 'Quarterly'
+  },
+  {
+    id: 'techday-ny-2026',
+    name: 'TechDay New York 2026',
+    category: 'networking',
+    startDate: '2026-05-14',
+    location: 'Javits Center, NYC',
+    region: 'nyc',
+    url: 'https://techdayhq.com/new-york',
+    description: "NYC's largest startup event. 500+ startups exhibit, 10,000+ attendees including investors, press, and partners. Free to attend, exhibitor booths available.",
+    for: 'both',
+    cost: 'Free to attend',
+    recurring: 'Annual'
+  },
+  {
+    id: '1-million-cups-apr-1',
+    name: '1 Million Cups NYC - April 8',
+    category: 'pitch',
+    startDate: '2026-04-08',
+    location: 'Varies (check 1MC site for location)',
+    region: 'nyc',
+    url: 'https://www.1millioncups.com/newyorkcity',
+    description: 'Free Wednesday morning pitch event. 2 startups present for 6 minutes each, Q&A, then networking over coffee. Low-stakes pitch practice.',
+    for: 'both',
+    cost: 'Free',
+    recurring: 'Weekly (Wednesdays)'
+  },
+  {
+    id: '1-million-cups-apr-2',
+    name: '1 Million Cups NYC - April 15',
+    category: 'pitch',
+    startDate: '2026-04-15',
+    location: 'Varies (check 1MC site for location)',
+    region: 'nyc',
+    url: 'https://www.1millioncups.com/newyorkcity',
+    description: 'Weekly Wednesday pitch event. Present Rooted Broth or attend to network. Free coffee and community.',
+    for: 'both',
+    cost: 'Free',
+    recurring: 'Weekly (Wednesdays)'
+  },
+  {
+    id: 'google-startups-apr',
+    name: 'Google for Startups: Founder Fundamentals NYC - April',
+    category: 'networking',
+    startDate: '2026-04-29',
+    location: 'Google NYC, 111 8th Ave, Chelsea',
+    region: 'nyc',
+    url: 'https://startup.google.com/events/',
+    description: 'Workshop series at Google NYC campus. Topics rotate monthly (fundraising, product, hiring). Free lunch, Google swag, and networking with other founders.',
+    for: 'personal',
+    cost: 'Free',
+    recurring: 'Monthly'
+  },
+  {
+    id: 'ai-summit-ny-2026',
+    name: 'AI Summit New York 2026',
+    category: 'conference',
+    startDate: '2026-12-09',
+    endDate: '2026-12-10',
+    location: 'Javits Center, NYC',
+    region: 'nyc',
+    url: 'https://newyork.theaisummit.com/',
+    description: 'Major AI business conference. Sessions on AI in CPG/food, supply chain optimization, marketing automation. Expo floor and networking events.',
+    for: 'personal',
+    cost: '$500-$2,000',
+    recurring: 'Annual'
+  },
+  {
+    id: 'nyc-small-biz-expo-2026',
+    name: 'NYC Small Business Expo 2026',
+    category: 'expo',
+    startDate: '2026-10-15',
+    location: 'Javits Center, NYC',
+    region: 'nyc',
+    url: 'https://www.thesmallbusinessexpo.com/new-york/',
+    description: 'Free business trade show. Workshops, seminars, speed networking. Good for meeting service providers, potential partners, and other small business owners.',
+    for: 'both',
+    cost: 'Free',
+    recurring: 'Annual'
+  },
+  {
+    id: 'era-demo-day-2026',
+    name: 'ERA NYC Demo Day - Spring 2026',
+    category: 'pitch',
+    startDate: '2026-06-18',
+    location: 'NYC (venue TBD)',
+    region: 'nyc',
+    url: 'https://www.eranyc.com/',
+    description: 'Entrepreneurs Roundtable Accelerator Demo Day. Watch cohort companies pitch to investors. Great networking even as an attendee.',
+    for: 'personal',
+    cost: 'Free (invitation)',
+    recurring: 'Bi-annual'
+  },
+
+  // =============================================
+  // NYC FARMERS MARKETS
+  // =============================================
+
+  {
+    id: 'union-sq-greenmarket',
+    name: 'Union Square Greenmarket',
+    category: 'market',
+    startDate: '2026-04-01',
+    endDate: '2026-12-31',
+    location: 'Union Square, Manhattan',
+    region: 'nyc',
+    url: 'https://www.grownyc.org/greenmarket/manhattan/union-square-m',
+    description: "NYC's flagship farmers market. Mon, Wed, Fri, Sat year-round. Massive foot traffic, health-conscious shoppers. The premier venue for food vendors in NYC.",
+    for: 'rooted-broth',
+    cost: '$50-$150/day',
+    recurring: 'Weekly (Mon/Wed/Fri/Sat)'
+  },
+  {
+    id: 'grand-army-greenmarket',
+    name: 'Grand Army Plaza Greenmarket',
+    category: 'market',
+    startDate: '2026-04-04',
+    endDate: '2026-12-26',
+    location: 'Grand Army Plaza, Prospect Park, Brooklyn',
+    region: 'nyc',
+    url: 'https://www.grownyc.org/greenmarket/brooklyn/grand-army-plaza',
+    description: "Brooklyn's largest farmers market. Saturday year-round. Premium organic/natural audience. Great for bone broth.",
+    for: 'rooted-broth',
+    cost: '$50-$150/day',
+    recurring: 'Weekly (Saturday)'
+  },
+  {
+    id: 'fort-greene-greenmarket',
+    name: 'Fort Greene Park Greenmarket',
+    category: 'market',
+    startDate: '2026-04-04',
+    endDate: '2026-11-21',
+    location: 'Fort Greene Park, Brooklyn',
+    region: 'nyc',
+    url: 'https://www.grownyc.org/greenmarket/brooklyn/fort-greene-park',
+    description: 'Saturday market in a vibrant Brooklyn neighborhood. Strong community feel with health-conscious, diverse shoppers.',
+    for: 'rooted-broth',
+    cost: '$50-$150/day',
+    recurring: 'Weekly (Saturday)'
+  },
+  {
+    id: 'greenmarket-vendor-app',
+    name: 'GrowNYC Vendor Application (25+ Markets)',
+    category: 'market',
+    startDate: '2026-04-01',
+    location: 'All 5 boroughs - 25+ locations',
+    region: 'nyc',
+    url: 'https://www.grownyc.org/greenmarket/ourmarkets/vendorapplication',
+    description: 'Central application for all GrowNYC Greenmarket locations across NYC. Apply once for Union Square, Grand Army Plaza, Fort Greene, Williamsburg, Jackson Heights, and 20+ more.',
+    for: 'rooted-broth',
+    cost: '$50-$150/day per market',
+    recurring: 'Seasonal'
+  },
+
+  // =============================================
+  // NYC POP-UPS, NIGHT MARKETS, FLEA MARKETS
+  // =============================================
+
+  {
+    id: 'smorgasburg-williamsburg',
+    name: 'Smorgasburg Williamsburg',
+    category: 'market',
+    startDate: '2026-04-04',
+    endDate: '2026-10-31',
+    location: 'East River State Park, Williamsburg, Brooklyn',
+    region: 'nyc',
+    url: 'https://www.smorgasburg.com/apply',
+    description: "America's largest open-air food market. Saturdays, April-October. 75-100 food vendors, 20,000-30,000 visitors weekly. Apply early - very competitive.",
+    for: 'rooted-broth',
+    cost: '$250-$500+/day',
+    recurring: 'Weekly (Saturday, seasonal)'
+  },
+  {
+    id: 'smorgasburg-prospect',
+    name: 'Smorgasburg Prospect Park',
+    category: 'market',
+    startDate: '2026-04-05',
+    endDate: '2026-10-25',
+    location: 'Prospect Park, Brooklyn',
+    region: 'nyc',
+    url: 'https://www.smorgasburg.com/apply',
+    description: 'Sunday edition of Smorgasburg at Prospect Park. Massive crowds of foodie shoppers in the heart of Brooklyn.',
+    for: 'rooted-broth',
+    cost: '$250-$500+/day',
+    recurring: 'Weekly (Sunday, seasonal)'
+  },
+  {
+    id: 'smorgasburg-wtc',
+    name: 'Smorgasburg World Trade Center (Year-Round)',
+    category: 'market',
+    startDate: '2026-01-01',
+    endDate: '2026-12-31',
+    location: 'Oculus, World Trade Center, Manhattan',
+    region: 'nyc',
+    url: 'https://www.smorgasburg.com/apply',
+    description: 'Indoor, year-round Smorgasburg location at the WTC Oculus. Great for winter broth sales. Weekday lunch crowd + weekend tourists.',
+    for: 'rooted-broth',
+    cost: '$250-$500+/day',
+    recurring: 'Year-round'
+  },
+  {
+    id: 'queens-night-market',
+    name: 'Queens Night Market',
+    category: 'market',
+    startDate: '2026-04-18',
+    endDate: '2026-10-24',
+    location: 'Flushing Meadows-Corona Park, Queens',
+    region: 'nyc',
+    url: 'https://queensnightmarket.com/vendor-application/',
+    description: "NYC's premier night market. Saturday evenings April-October. 10,000+ visitors/night. Note: $5-$6 price cap per item. Vendor applications open in winter.",
+    for: 'rooted-broth',
+    cost: 'Low vendor fees, $5-$6 price cap',
+    recurring: 'Weekly (Saturday evening, seasonal)'
+  },
+  {
+    id: 'brooklyn-flea-dumbo',
+    name: 'Brooklyn Flea DUMBO',
+    category: 'market',
+    startDate: '2026-04-05',
+    endDate: '2026-10-25',
+    location: 'Manhattan Bridge Archway, DUMBO, Brooklyn',
+    region: 'nyc',
+    url: 'https://www.brooklynflea.com/vendor-application',
+    description: 'Iconic Brooklyn market. Sundays, seasonal. Mix of vintage, antiques, and food vendors. Strong tourist and local traffic.',
+    for: 'rooted-broth',
+    cost: '$100-$250/day',
+    recurring: 'Weekly (Sunday, seasonal)'
+  },
+  {
+    id: 'hester-street-fair',
+    name: 'Hester Street Fair',
+    category: 'market',
+    startDate: '2026-04-04',
+    endDate: '2026-10-24',
+    location: 'Hester St & Essex St, Lower East Side, Manhattan',
+    region: 'nyc',
+    url: 'https://hesterstreetfair.com/vendor/',
+    description: 'Curated weekly market on the LES. Saturdays, seasonal. Artisan food, design, and vintage. Health-conscious, trendy crowd.',
+    for: 'rooted-broth',
+    cost: '$100-$250/day',
+    recurring: 'Weekly (Saturday, seasonal)'
+  },
+  {
+    id: 'bronx-night-market',
+    name: 'Bronx Night Market',
+    category: 'market',
+    startDate: '2026-05-09',
+    endDate: '2026-10-10',
+    location: 'Fordham Plaza, Bronx',
+    region: 'nyc',
+    url: 'https://www.thebronxnightmarket.com',
+    description: 'Growing night market celebrating Bronx food culture. Monthly Saturdays, seasonal. Diverse, community-oriented.',
+    for: 'rooted-broth',
+    cost: 'Low vendor fees',
+    recurring: 'Monthly (Saturday, seasonal)'
+  },
+
+  // =============================================
+  // NYC HOLIDAY MARKETS
+  // =============================================
+
+  {
+    id: 'union-sq-holiday-market',
+    name: 'Union Square Holiday Market 2026',
+    category: 'market',
+    startDate: '2026-11-19',
+    endDate: '2026-12-24',
+    location: 'Union Square, Manhattan',
+    region: 'nyc',
+    url: 'https://www.urbanspacenyc.com/union-square-holiday-market',
+    description: "One of NYC's premier holiday markets. 100+ vendors. Perfect for bone broth gift sets and hot cups during peak broth season. Apply by summer.",
+    for: 'rooted-broth',
+    cost: '$200-$500+/day',
+    deadline: '2026-07-01',
+    recurring: 'Annual (Nov-Dec)'
+  },
+  {
+    id: 'bryant-park-holiday',
+    name: 'Bryant Park Winter Village Holiday Shops 2026',
+    category: 'market',
+    startDate: '2026-10-30',
+    endDate: '2027-01-03',
+    location: 'Bryant Park, Midtown Manhattan',
+    region: 'nyc',
+    url: 'https://bryantpark.org/amenities/bank-of-america-winter-village',
+    description: "NYC's biggest holiday attraction. 100+ vendor shops by the ice rink. Millions of visitors. Apply 6-12 months in advance!",
+    for: 'rooted-broth',
+    cost: '$3,000-$15,000+ multi-week',
+    deadline: '2026-06-01',
+    recurring: 'Annual (Oct-Jan)'
+  },
+  {
+    id: 'grand-central-holiday',
+    name: 'Grand Central Holiday Fair 2026',
+    category: 'market',
+    startDate: '2026-11-16',
+    endDate: '2026-12-24',
+    location: 'Vanderbilt Hall, Grand Central Terminal, Manhattan',
+    region: 'nyc',
+    url: 'https://www.grandcentralterminal.com',
+    description: 'Indoor holiday market inside Grand Central Terminal. Massive tourist and commuter foot traffic.',
+    for: 'rooted-broth',
+    cost: '$200-$500+/day',
+    recurring: 'Annual (Nov-Dec)'
+  },
+
+  // =============================================
+  // NYC STREET FAIRS & FOOD FESTIVALS
+  // =============================================
+
+  {
+    id: '9th-ave-food-fest',
+    name: '9th Avenue International Food Festival 2026',
+    category: 'market',
+    startDate: '2026-05-16',
+    location: "9th Ave, 42nd-57th St, Hell's Kitchen, Manhattan",
+    region: 'nyc',
+    url: 'https://www.ninthavenuefoodfestival.com',
+    description: "One of NYC's oldest and largest food-focused street festivals. Massive crowds. Ideal for bone broth sampling and sales.",
+    for: 'rooted-broth',
+    cost: '$200-$500',
+    recurring: 'Annual (May)'
+  },
+  {
+    id: 'feast-san-gennaro',
+    name: 'Feast of San Gennaro 2026',
+    category: 'market',
+    startDate: '2026-09-10',
+    endDate: '2026-09-20',
+    location: 'Mulberry St, Little Italy, Manhattan',
+    region: 'nyc',
+    url: 'https://www.sangennaronyc.org',
+    description: 'Iconic 11-day Italian food festival. Over 1 million visitors. Position bone broth as Italian-style brodo.',
+    for: 'rooted-broth',
+    cost: '$500+',
+    recurring: 'Annual (September)'
+  },
+  {
+    id: 'nycwff-2026',
+    name: 'NYC Wine & Food Festival 2026',
+    category: 'conference',
+    startDate: '2026-10-15',
+    endDate: '2026-10-18',
+    location: 'Various venues across Manhattan',
+    region: 'nyc',
+    url: 'https://nycwff.org',
+    description: 'Premier food & wine festival. Grand Tasting vendor booths and satellite events. High-end foodie audience, media, and industry leaders.',
+    for: 'rooted-broth',
+    cost: '$300-$1,000+/day',
+    recurring: 'Annual (October)'
+  },
+  {
+    id: 'mad-sq-eats-spring',
+    name: 'Mad. Sq. Eats (Spring Season) 2026',
+    category: 'popup',
+    startDate: '2026-05-01',
+    endDate: '2026-06-12',
+    location: 'Worth Square, Broadway & W 25th St, Manhattan',
+    region: 'nyc',
+    url: 'https://www.urbanspacenyc.com/mad-sq-eats',
+    description: 'Popular outdoor food market by Urbanspace. Daily during seasonal run. Flatiron/NoMad lunch crowd. Apply through Urbanspace.',
+    for: 'rooted-broth',
+    cost: '$200-$500/day',
+    recurring: 'Seasonal (Spring + Fall)'
+  },
+  {
+    id: 'mad-sq-eats-fall',
+    name: 'Mad. Sq. Eats (Fall Season) 2026',
+    category: 'popup',
+    startDate: '2026-09-04',
+    endDate: '2026-10-16',
+    location: 'Worth Square, Broadway & W 25th St, Manhattan',
+    region: 'nyc',
+    url: 'https://www.urbanspacenyc.com/mad-sq-eats',
+    description: 'Fall season of the popular Urbanspace outdoor market. Daily service, great for broth as weather cools.',
+    for: 'rooted-broth',
+    cost: '$200-$500/day',
+    recurring: 'Seasonal (Spring + Fall)'
+  },
+  {
+    id: 'atlantic-antic-2026',
+    name: 'Atlantic Antic Street Fair 2026',
+    category: 'market',
+    startDate: '2026-09-27',
+    location: 'Atlantic Ave, 4th Ave to Hicks St, Brooklyn',
+    region: 'nyc',
+    url: 'https://www.atlanticave.org',
+    description: "Brooklyn's largest street fair. Very community-oriented. Great for building local brand presence.",
+    for: 'rooted-broth',
+    cost: '$200-$500',
+    recurring: 'Annual (September/October)'
+  },
+  {
+    id: 'renegade-craft-spring',
+    name: 'Renegade Craft Fair NYC - Spring 2026',
+    category: 'popup',
+    startDate: '2026-05-16',
+    endDate: '2026-05-17',
+    location: 'Brooklyn (venue TBD)',
+    region: 'nyc',
+    url: 'https://www.renegadecraft.com/apply',
+    description: 'Premium curated craft market. Excellent for CPG food products with strong branding. Apply through their vendor portal.',
+    for: 'rooted-broth',
+    cost: '$200-$400',
+    recurring: 'Seasonal'
+  },
+  {
+    id: 'artists-fleas',
+    name: 'Artists & Fleas (Chelsea Market + Williamsburg + SoHo)',
+    category: 'market',
+    startDate: '2026-04-04',
+    endDate: '2026-12-27',
+    location: 'Chelsea Market, Williamsburg, SoHo - Manhattan & Brooklyn',
+    region: 'nyc',
+    url: 'https://www.artistsandfleas.com/become-a-vendor',
+    description: 'Year-round weekend markets at 3 NYC locations. Good for packaged CPG products. Apply through their vendor page.',
+    for: 'rooted-broth',
+    cost: '$100-$250/day',
+    recurring: 'Weekly (weekends)'
+  },
+  {
+    id: 'down-to-earth-markets',
+    name: 'Down to Earth Markets (Multiple NYC Locations)',
+    category: 'market',
+    startDate: '2026-04-04',
+    endDate: '2026-11-21',
+    location: 'Various locations across NYC',
+    region: 'nyc',
+    url: 'https://www.downtoearthmarkets.com/vendors',
+    description: 'Network of farmers markets across NYC boroughs. More accessible than GrowNYC for new vendors. Apply through their vendor page.',
+    for: 'rooted-broth',
+    cost: '$50-$200/day',
+    recurring: 'Weekly (seasonal)'
+  },
+
+  // =============================================
+  // NATIONAL TRADE SHOWS & EXPOS
+  // =============================================
+
+  {
+    id: 'expo-west-2026',
+    name: 'Natural Products Expo West 2026',
+    category: 'expo',
+    startDate: '2026-03-03',
+    endDate: '2026-03-07',
+    location: 'Anaheim Convention Center, Anaheim, CA',
+    region: 'national',
+    url: 'https://www.naturalproductsexpo.com/west/registration',
+    description: "THE most important event for natural CPG brands. 85,000+ attendees. All major retailers and distributors attend. The single most important show of the year.",
+    for: 'rooted-broth',
+    cost: '$8,000-$40,000+ (exhibitor)',
+    recurring: 'Annual (March)'
+  },
+  {
+    id: 'expo-east-2026',
+    name: 'Natural Products Expo East 2026',
+    category: 'expo',
+    startDate: '2026-09-23',
+    endDate: '2026-09-26',
+    location: 'Pennsylvania Convention Center, Philadelphia, PA',
+    region: 'national',
+    url: 'https://www.naturalproductsexpo.com/east/registration',
+    description: 'East Coast premier natural products trade show. Retail buyer sessions, investor meetings, pitch competitions. More accessible than Expo West.',
+    for: 'rooted-broth',
+    cost: '$5,000-$20,000 (exhibitor)',
+    deadline: '2026-07-01',
+    recurring: 'Annual (September)'
+  },
+  {
+    id: 'fancy-food-summer-2026',
+    name: 'Summer Fancy Food Show 2026',
+    category: 'expo',
+    startDate: '2026-06-28',
+    endDate: '2026-06-30',
+    location: 'Javits Center, NYC',
+    region: 'nyc',
+    url: 'https://www.specialtyfood.com/fancy-food-shows/summer/registration/',
+    description: "North America's largest specialty food trade show. 2,400+ exhibitors, 200,000+ products. Buyers from Whole Foods, Sprouts, and independent retailers.",
+    for: 'rooted-broth',
+    cost: '$3,000-$10,000+ (exhibitor)',
+    deadline: '2026-04-15',
+    recurring: 'Annual (June/July)'
+  },
+  {
+    id: 'fancy-food-winter-2027',
+    name: 'Winter Fancy Food Show 2027',
+    category: 'expo',
+    startDate: '2027-01-17',
+    endDate: '2027-01-19',
+    location: 'Las Vegas Convention Center, Las Vegas, NV',
+    region: 'national',
+    url: 'https://www.specialtyfood.com/fancy-food-shows/winter/',
+    description: 'Winter edition of the Fancy Food Show. Great for launching new products and meeting West Coast buyers.',
+    for: 'rooted-broth',
+    cost: '$3,000-$10,000+ (exhibitor)',
+    recurring: 'Annual (January)'
+  },
+  {
+    id: 'nra-show-2026',
+    name: 'National Restaurant Association Show 2026',
+    category: 'expo',
+    startDate: '2026-05-16',
+    endDate: '2026-05-19',
+    location: 'McCormick Place, Chicago, IL',
+    region: 'national',
+    url: 'https://www.nationalrestaurantshow.com/register',
+    description: 'Largest foodservice industry event. Important if Rooted Broth targets restaurant/foodservice channels.',
+    for: 'rooted-broth',
+    cost: '$3,000-$10,000+ (exhibitor)',
+    recurring: 'Annual (May)'
+  },
+  {
+    id: 'groceryshop-2026',
+    name: 'Groceryshop 2026',
+    category: 'conference',
+    startDate: '2026-10-05',
+    endDate: '2026-10-07',
+    location: 'Mandalay Bay, Las Vegas, NV',
+    region: 'national',
+    url: 'https://groceryshop.com/registration/',
+    description: 'Major event for grocery and CPG innovation. All major grocery retailers, CPG brands, tech companies, and investors. Has startup pitch competition.',
+    for: 'rooted-broth',
+    cost: '$3,000-$4,500',
+    recurring: 'Annual (October)'
+  },
+  {
+    id: 'plant-based-world-2026',
+    name: 'Plant Based World Expo 2026',
+    category: 'expo',
+    startDate: '2026-09-09',
+    endDate: '2026-09-10',
+    location: 'Javits Center, NYC',
+    region: 'nyc',
+    url: 'https://www.plantbasedworldexpo.com/register',
+    description: 'Draws the same buyer/investor ecosystem relevant to functional foods. Network with retail buyers and functional food investors.',
+    for: 'rooted-broth',
+    cost: '$3,000+',
+    recurring: 'Annual (September)'
+  },
+
+  // =============================================
+  // PITCH COMPETITIONS & AWARDS
+  // =============================================
+
+  {
+    id: 'nosh-pitch-slam-summer-2026',
+    name: 'NOSH Live + Pitch Slam (Summer 2026)',
+    category: 'pitch',
+    startDate: '2026-06-15',
+    endDate: '2026-06-16',
+    location: 'New York, NY',
+    region: 'nyc',
+    url: 'https://www.nosh.com/events/',
+    description: "BevNET's food conference. NOSH Pitch Slam is the top pitch competition for packaged food startups. Winners get massive visibility, investor meetings, and press.",
+    for: 'rooted-broth',
+    cost: '$1,200-$2,000 (conference)',
+    deadline: '2026-05-01',
+    recurring: 'Bi-annual'
+  },
+  {
+    id: 'nosh-pitch-slam-winter-2026',
+    name: 'NOSH Live + Pitch Slam (Winter 2026)',
+    category: 'pitch',
+    startDate: '2026-12-07',
+    endDate: '2026-12-08',
+    location: 'Santa Monica, CA',
+    region: 'national',
+    url: 'https://www.nosh.com/events/',
+    description: 'Winter edition of NOSH Live with Pitch Slam competition. Another shot at pitching to the industry.',
+    for: 'rooted-broth',
+    cost: '$1,200-$2,000',
+    deadline: '2026-10-15',
+    recurring: 'Bi-annual'
+  },
+  {
+    id: 'bevnet-live-2026',
+    name: 'BevNET Live Summer + New Beverage Showdown 2026',
+    category: 'pitch',
+    startDate: '2026-06-15',
+    endDate: '2026-06-16',
+    location: 'New York, NY',
+    region: 'nyc',
+    url: 'https://www.bevnet.com/live/register/',
+    description: 'Premier beverage industry conference with the New Beverage Showdown pitch competition. Perfect for sippable/drinkable broth format.',
+    for: 'rooted-broth',
+    cost: '$1,200-$2,000',
+    recurring: 'Bi-annual'
+  },
+  {
+    id: 'startup-cpg-monthly',
+    name: 'Startup CPG - April Pitch Event',
+    category: 'pitch',
+    startDate: '2026-04-21',
+    location: 'Virtual',
+    region: 'national',
+    url: 'https://www.startupcpg.com/events',
+    description: 'Monthly virtual pitch event from the 60,000+ member CPG founder community. Also join their FREE Slack immediately - the best community for early-stage CPG brands.',
+    for: 'rooted-broth',
+    cost: 'Free',
+    recurring: 'Monthly'
+  },
+  {
+    id: 'naturally-boulder-2026',
+    name: 'Naturally Boulder Pitch Slam 2026',
+    category: 'pitch',
+    startDate: '2026-11-05',
+    location: 'Boulder, CO',
+    region: 'national',
+    url: 'https://www.naturallyboulder.org/pitch-slam/',
+    description: 'Most prestigious pitch slam in the natural products industry. Boulder is the epicenter of natural CPG. Win = instant credibility with buyers and investors.',
+    for: 'rooted-broth',
+    cost: '$75-$200',
+    deadline: '2026-08-15',
+    recurring: 'Annual'
+  },
+  {
+    id: 'nexty-awards-east-2026',
+    name: 'NEXTY Awards (Expo East) 2026',
+    category: 'pitch',
+    startDate: '2026-09-24',
+    location: 'Philadelphia, PA (at Expo East)',
+    region: 'national',
+    url: 'https://www.newhope.com/nexty-awards/apply',
+    description: 'Awards for best new natural products. Finalists get major visibility at Expo East. Categories include Functional Food.',
+    for: 'rooted-broth',
+    cost: '$250-$500 entry',
+    deadline: '2026-06-01',
+    recurring: 'Bi-annual'
+  },
+  {
+    id: 'good-food-awards-2027',
+    name: 'Good Food Awards 2027',
+    category: 'pitch',
+    startDate: '2027-01-14',
+    location: 'San Francisco, CA',
+    region: 'national',
+    url: 'https://www.goodfoodawards.org/apply',
+    description: 'A Good Food Award seal on packaging is a powerful retail differentiator. Categories: Pantry, Preserved, etc. Apply by summer.',
+    for: 'rooted-broth',
+    cost: '$75-$100 entry',
+    deadline: '2026-06-15',
+    recurring: 'Annual'
+  },
+  {
+    id: 'sofi-awards-2026',
+    name: 'sofi Awards 2026 (Specialty Food Association)',
+    category: 'pitch',
+    startDate: '2026-06-28',
+    location: 'Javits Center, NYC (at Fancy Food Show)',
+    region: 'nyc',
+    url: 'https://www.specialtyfood.com/awards/sofi-awards/enter/',
+    description: '"Academy Awards" of specialty food. Categories include Soup/Chili, Functional Foods. Winners announced at the Summer Fancy Food Show.',
+    for: 'rooted-broth',
+    cost: '$100-$200 per category',
+    deadline: '2026-02-01',
+    recurring: 'Annual'
+  },
+
+  // =============================================
+  // ACCELERATORS & PROGRAMS
+  // =============================================
+
+  {
+    id: 'chobani-incubator-2026',
+    name: 'Chobani Food Incubator 2026',
+    category: 'pitch',
+    startDate: '2026-06-01',
+    location: 'New York, NY',
+    region: 'nyc',
+    url: 'https://www.chobaniincubator.com/apply',
+    description: 'FREE incubator for food startups. Mentorship, production resources, retail connections, grants. Focuses on underrepresented founders. No equity taken.',
+    for: 'rooted-broth',
+    cost: 'Free',
+    deadline: '2026-03-31',
+    recurring: 'Annual cohorts'
+  },
+  {
+    id: 'target-forward-founders-2026',
+    name: 'Target Forward Founders 2026',
+    category: 'pitch',
+    startDate: '2026-06-01',
+    location: 'Minneapolis, MN + Virtual',
+    region: 'national',
+    url: 'https://corporate.target.com/sustainability-ESG/diversity-equity-inclusion/target-accelerators',
+    description: "Target's accelerator for BIPOC-owned brands. Mentorship, business support, and potential retail placement at Target stores. Free program.",
+    for: 'rooted-broth',
+    cost: 'Free',
+    recurring: 'Annual'
+  },
+  {
+    id: 'foundermade-spring-2026',
+    name: 'FounderMade Discovery Show - Spring 2026',
+    category: 'expo',
+    startDate: '2026-05-07',
+    endDate: '2026-05-08',
+    location: 'New York, NY',
+    region: 'nyc',
+    url: 'https://www.foundermade.com/apply',
+    description: 'Curated marketplace connecting emerging consumer brands with Target, Whole Foods, etc. High buyer-to-brand ratio.',
+    for: 'rooted-broth',
+    cost: '$3,000-$8,000 (exhibitor)',
+    recurring: 'Bi-annual'
+  },
+
+  // =============================================
+  // DISTRIBUTOR SHOWS
+  // =============================================
+
+  {
+    id: 'kehe-show-2026',
+    name: 'KeHE Summer Show 2026',
+    category: 'expo',
+    startDate: '2026-06-14',
+    endDate: '2026-06-16',
+    location: 'Various (check KeHE events)',
+    region: 'national',
+    url: 'https://www.kehe.com/get-started/',
+    description: 'KeHE is one of the two largest natural products distributors. Their trade shows are the direct path to retail distribution. Apply as a new supplier first.',
+    for: 'rooted-broth',
+    cost: 'Varies',
+    recurring: 'Multiple per year'
+  },
+  {
+    id: 'unfi-show-2026',
+    name: 'UNFI Trade Shows 2026',
+    category: 'expo',
+    startDate: '2026-07-15',
+    location: 'Various locations',
+    region: 'national',
+    url: 'https://www.unfi.com/suppliers/become-a-supplier',
+    description: 'UNFI is the other major natural products distributor. Apply as a supplier through their portal to access trade show invitations.',
+    for: 'rooted-broth',
+    cost: 'Varies',
+    recurring: 'Multiple per year'
+  },
+
+  // =============================================
+  // GRANTS & FUNDING
+  // =============================================
+
+  {
+    id: 'amber-grant-apr',
+    name: 'Amber Grant for Women - April 2026',
+    category: 'pitch',
+    startDate: '2026-04-01',
+    endDate: '2026-04-30',
+    location: 'Virtual',
+    region: 'national',
+    url: 'https://ambergrantsforwomen.com/get-your-grant/',
+    description: 'Monthly $10,000 grants and annual $25,000 grant for women-owned businesses. Simple application. Apply each month for more chances.',
+    for: 'both',
+    cost: 'Free',
+    deadline: '2026-04-30',
+    recurring: 'Monthly'
+  },
+  {
+    id: 'amber-grant-may',
+    name: 'Amber Grant for Women - May 2026',
+    category: 'pitch',
+    startDate: '2026-05-01',
+    endDate: '2026-05-31',
+    location: 'Virtual',
+    region: 'national',
+    url: 'https://ambergrantsforwomen.com/get-your-grant/',
+    description: 'Monthly $10,000 grant. Apply again if you applied in April - new selection each month.',
+    for: 'both',
+    cost: 'Free',
+    deadline: '2026-05-31',
+    recurring: 'Monthly'
+  },
+
+  // =============================================
+  // KEY PLATFORMS TO JOIN (action items)
+  // =============================================
+
+  {
+    id: 'rangeme-profile',
+    name: 'Create RangeMe Profile (Retail Buyer Platform)',
+    category: 'networking',
+    startDate: '2026-04-01',
+    location: 'Online',
+    region: 'national',
+    url: 'https://app.rangeme.com/signup',
+    description: 'Product discovery platform used by buyers from Whole Foods, Target, Walmart. Create a free profile so buyers can find Rooted Broth. Premium tier ($200/mo) gives you direct outreach.',
+    for: 'rooted-broth',
+    cost: 'Free (Premium $2,400/yr)',
+    recurring: 'Ongoing'
+  },
+  {
+    id: 'whole-foods-supplier',
+    name: 'Apply to Whole Foods Local Supplier Program',
+    category: 'networking',
+    startDate: '2026-04-01',
+    location: 'Online',
+    region: 'national',
+    url: 'https://www.wholefoodsmarket.com/sell-products',
+    description: 'Direct supplier application. Start with Local program (your region) before national. Essential for any natural CPG brand.',
+    for: 'rooted-broth',
+    cost: 'Free to apply',
+    recurring: 'Ongoing'
+  },
+  {
+    id: 'startup-cpg-slack',
+    name: 'Join Startup CPG Slack Community (FREE - do this today!)',
+    category: 'networking',
+    startDate: '2026-03-25',
+    location: 'Online',
+    region: 'national',
+    url: 'https://www.startupcpg.com/join-community',
+    description: '60,000+ CPG founders. Daily advice on retail, distribution, fundraising, packaging. Members share buyer contacts, event tips, and pitch opportunities. THE community for Rooted Broth.',
+    for: 'rooted-broth',
+    cost: 'Free',
+    recurring: 'Ongoing'
+  }
+];
+  </script>
+  <script>
+/* ============================================
+   ROOTED BROTH EVENT TRACKER - APP
+   ============================================ */
+
+// ---- STATE ----
+const TEAM = {
+  danielle: { name: 'Danielle', email: 'rootedbroth@gmail.com', avatar: 'D', color: '#8b7355' },
+  yasmeen: { name: 'Yasmeen', email: 'yasmeen@rootedbroth.co', avatar: 'Y', color: '#5a8a5c' }
+};
+
+let state = {
+  events: [],
+  attendance: {},   // { eventId: { danielle: bool, yasmeen: bool } }
+  applied: {},      // { eventId: bool } - vendor application status for markets/popups
+  notes: {},        // { eventId: string }
+  searchQuery: '',
+  categoryFilter: 'all',
+  locationFilter: 'all',
+  forFilter: 'all',
+  attendingFilter: 'all',
+  currentView: 'dashboard',
+  calendarMonth: new Date().getMonth(),
+  calendarYear: new Date().getFullYear()
+};
+
+// ---- PERSISTENCE ----
+function loadState() {
+  try {
+    const saved = localStorage.getItem('rootedbroth-events-state');
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      state.attendance = parsed.attendance || {};
+      state.applied = parsed.applied || {};
+      state.notes = parsed.notes || {};
+      // Merge any user-added events
+      if (parsed.userEvents) {
+        parsed.userEvents.forEach(e => {
+          if (!state.events.find(ev => ev.id === e.id)) {
+            state.events.push(e);
+          }
+        });
+      }
+    }
+  } catch (e) { console.warn('Failed to load state', e); }
+}
+
+function saveState() {
+  try {
+    const userEvents = state.events.filter(e => e.userAdded);
+    localStorage.setItem('rootedbroth-events-state', JSON.stringify({
+      attendance: state.attendance,
+      applied: state.applied,
+      notes: state.notes,
+      userEvents
+    }));
+  } catch (e) { console.warn('Failed to save state', e); }
+}
+
+// ---- INIT ----
+function init() {
+  state.events = [...EVENTS_DATA];
+  loadState();
+  renderCurrentView();
+  updateStats();
+}
+
+// ---- NAVIGATION ----
+function switchView(view) {
+  state.currentView = view;
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.view === view);
+  });
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById(`view-${view}`).classList.add('active');
+  renderCurrentView();
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+}
+
+function renderCurrentView() {
+  switch (state.currentView) {
+    case 'dashboard': renderDashboard(); break;
+    case 'events': renderEvents(); break;
+    case 'attending': renderAttending(); break;
+    case 'calendar': renderCalendar(); break;
+    case 'add': break;
+  }
+}
+
+// ---- FILTERS ----
+function handleSearch(query) {
+  state.searchQuery = query.toLowerCase();
+  renderCurrentView();
+}
+
+function applyFilters() {
+  state.categoryFilter = document.getElementById('categoryFilter').value;
+  state.locationFilter = document.getElementById('locationFilter').value;
+  state.forFilter = document.getElementById('forFilter').value;
+  renderCurrentView();
+}
+
+function getFilteredEvents() {
+  return state.events.filter(e => {
+    if (state.searchQuery && !e.name.toLowerCase().includes(state.searchQuery) &&
+        !e.description.toLowerCase().includes(state.searchQuery) &&
+        !e.location.toLowerCase().includes(state.searchQuery)) return false;
+    if (state.categoryFilter !== 'all' && e.category !== state.categoryFilter) return false;
+    if (state.locationFilter !== 'all' && e.region !== state.locationFilter) return false;
+    if (state.forFilter !== 'all' && e.for !== state.forFilter && e.for !== 'both') return false;
+    return true;
+  }).sort((a, b) => new Date(a.startDate) - new Date(b.startDate));
+}
+
+// ---- DASHBOARD ----
+function updateStats() {
+  const now = new Date();
+  const monthEnd = new Date(now.getFullYear(), now.getMonth() + 1, 0);
+  const total = state.events.length;
+  const attending = state.events.filter(e => {
+    const a = state.attendance[e.id];
+    return a && (a.danielle || a.yasmeen);
+  }).length;
+  const upcoming = state.events.filter(e => {
+    const d = new Date(e.startDate);
+    return d >= now && d <= monthEnd;
+  }).length;
+  const markets = state.events.filter(e => e.category === 'market' || e.category === 'popup').length;
+
+  document.getElementById('stat-total').textContent = total;
+  document.getElementById('stat-attending').textContent = attending;
+  document.getElementById('stat-upcoming').textContent = upcoming;
+  document.getElementById('stat-markets').textContent = markets;
+}
+
+function renderDashboard() {
+  updateStats();
+  const now = new Date();
+  const upcoming = state.events
+    .filter(e => new Date(e.startDate) >= now)
+    .sort((a, b) => new Date(a.startDate) - new Date(b.startDate))
+    .slice(0, 8);
+
+  const attending = state.events
+    .filter(e => {
+      const a = state.attendance[e.id];
+      return a && (a.danielle || a.yasmeen) && new Date(e.startDate) >= now;
+    })
+    .sort((a, b) => new Date(a.startDate) - new Date(b.startDate))
+    .slice(0, 8);
+
+  document.getElementById('upcoming-events-list').innerHTML = upcoming.length
+    ? upcoming.map(miniEventHTML).join('')
+    : '<p style="color:var(--text-muted);font-size:13px;">No upcoming events</p>';
+
+  document.getElementById('attending-soon-list').innerHTML = attending.length
+    ? attending.map(miniEventHTML).join('')
+    : '<p style="color:var(--text-muted);font-size:13px;">Mark events as attending to see them here</p>';
+}
+
+function miniEventHTML(e) {
+  const d = new Date(e.startDate);
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return `
+    <div class="event-mini-item" onclick="openEventModal('${e.id}')">
+      <div class="event-mini-date">
+        <div class="month">${months[d.getMonth()]}</div>
+        <div class="day">${d.getDate()}</div>
+      </div>
+      <div class="event-mini-info">
+        <h4>${escapeHtml(e.name)}</h4>
+        <p>${escapeHtml(e.location)}</p>
+      </div>
+    </div>
+  `;
+}
+
+// ---- EVENTS VIEW ----
+function renderEvents() {
+  const events = getFilteredEvents();
+  const grid = document.getElementById('events-grid');
+  document.getElementById('events-count').textContent = `${events.length} events found`;
+
+  if (!events.length) {
+    grid.innerHTML = `
+      <div class="empty-state" style="grid-column:1/-1">
+        <h3>No events found</h3>
+        <p>Try adjusting your filters or search query</p>
+      </div>`;
+    return;
+  }
+  grid.innerHTML = events.map(eventCardHTML).join('');
+}
+
+function eventCardHTML(e) {
+  const d = new Date(e.startDate);
+  const dateStr = formatDate(e.startDate, e.endDate);
+  const att = state.attendance[e.id] || { danielle: false, yasmeen: false };
+  const isAttending = att.danielle || att.yasmeen;
+  const isApplied = state.applied[e.id] || false;
+  const showApplied = e.category === 'market' || e.category === 'popup';
+  const categoryLabels = {
+    networking: 'Networking', market: 'Market', expo: 'Expo',
+    pitch: 'Pitch', conference: 'Conference', popup: 'Pop-up'
+  };
+  const forLabels = { 'rooted-broth': 'Rooted Broth', personal: 'Personal', both: 'Both' };
+
+  return `
+    <div class="event-card" onclick="openEventModal('${e.id}')">
+      ${isAttending ? '<div class="attending-badge">Attending</div>' : ''}
+      ${!isAttending && isApplied ? '<div class="applied-badge">Applied</div>' : ''}
+      <div class="event-card-top">
+        <div class="event-card-tags">
+          <span class="tag tag-${e.category}">${categoryLabels[e.category] || e.category}</span>
+          <span class="tag-for">${forLabels[e.for] || e.for}</span>
+        </div>
+      </div>
+      <h3>${escapeHtml(e.name)}</h3>
+      <div class="event-card-meta">
+        <span>&#128197; ${dateStr}</span>
+        <span>&#128205; ${escapeHtml(e.location)}</span>
+        ${e.cost ? `<span>&#128176; ${escapeHtml(e.cost)}</span>` : ''}
+        ${e.recurring ? `<span>&#128260; ${e.recurring}</span>` : ''}
+      </div>
+      <div class="event-card-desc">${escapeHtml(e.description)}</div>
+      <div class="event-card-actions" onclick="event.stopPropagation()">
+        ${showApplied ? `
+          <button class="applied-btn ${isApplied ? 'active' : ''}" onclick="toggleApplied('${e.id}')">
+            ${isApplied ? '&#9989; Applied' : '&#128221; Mark Applied'}
+          </button>
+        ` : ''}
+        <button class="attend-btn ${att.danielle ? 'active' : ''}" onclick="toggleAttendance('${e.id}','danielle')">
+          <span style="display:inline-block;width:16px;height:16px;border-radius:50%;background:${TEAM.danielle.color};color:white;font-size:10px;text-align:center;line-height:16px;">D</span>
+          ${att.danielle ? 'Going' : 'Danielle'}
+        </button>
+        <button class="attend-btn ${att.yasmeen ? 'active' : ''}" onclick="toggleAttendance('${e.id}','yasmeen')">
+          <span style="display:inline-block;width:16px;height:16px;border-radius:50%;background:${TEAM.yasmeen.color};color:white;font-size:10px;text-align:center;line-height:16px;">Y</span>
+          ${att.yasmeen ? 'Going' : 'Yasmeen'}
+        </button>
+        ${e.url ? `<a class="link-btn" href="${e.url}" target="_blank" rel="noopener">&#128279; Link</a>` : ''}
+      </div>
+    </div>
+  `;
+}
+
+// ---- ATTENDING VIEW ----
+function filterAttending(filter, btn) {
+  state.attendingFilter = filter;
+  document.querySelectorAll('.attending-filters .pill-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderAttending();
+}
+
+function renderAttending() {
+  const events = state.events.filter(e => {
+    const a = state.attendance[e.id];
+    if (!a) return false;
+    switch (state.attendingFilter) {
+      case 'danielle': return a.danielle;
+      case 'yasmeen': return a.yasmeen;
+      case 'both': return a.danielle && a.yasmeen;
+      default: return a.danielle || a.yasmeen;
+    }
+  }).sort((a, b) => new Date(a.startDate) - new Date(b.startDate));
+
+  const grid = document.getElementById('attending-grid');
+  if (!events.length) {
+    grid.innerHTML = `
+      <div class="empty-state" style="grid-column:1/-1">
+        <h3>No events marked as attending</h3>
+        <p>Click the attend buttons on events to start tracking</p>
+      </div>`;
+    return;
+  }
+  grid.innerHTML = events.map(eventCardHTML).join('');
+}
+
+// ---- CALENDAR VIEW ----
+function changeMonth(delta) {
+  state.calendarMonth += delta;
+  if (state.calendarMonth > 11) { state.calendarMonth = 0; state.calendarYear++; }
+  if (state.calendarMonth < 0) { state.calendarMonth = 11; state.calendarYear--; }
+  renderCalendar();
+}
+
+function renderCalendar() {
+  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  document.getElementById('calendar-month-label').textContent = `${months[state.calendarMonth]} ${state.calendarYear}`;
+
+  const firstDay = new Date(state.calendarYear, state.calendarMonth, 1);
+  const lastDay = new Date(state.calendarYear, state.calendarMonth + 1, 0);
+  const startDow = firstDay.getDay();
+  const daysInMonth = lastDay.getDate();
+  const today = new Date();
+
+  const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  let html = days.map(d => `<div class="cal-header">${d}</div>`).join('');
+
+  // Previous month padding
+  const prevMonth = new Date(state.calendarYear, state.calendarMonth, 0);
+  for (let i = startDow - 1; i >= 0; i--) {
+    html += `<div class="cal-day other-month"><div class="cal-day-number">${prevMonth.getDate() - i}</div></div>`;
+  }
+
+  // Current month days
+  for (let day = 1; day <= daysInMonth; day++) {
+    const dateStr = `${state.calendarYear}-${String(state.calendarMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+    const isToday = today.getFullYear() === state.calendarYear && today.getMonth() === state.calendarMonth && today.getDate() === day;
+    const dayEvents = state.events.filter(e => {
+      const start = new Date(e.startDate);
+      const end = e.endDate ? new Date(e.endDate) : start;
+      const check = new Date(dateStr);
+      return check >= new Date(start.toDateString()) && check <= new Date(end.toDateString());
+    });
+
+    html += `<div class="cal-day ${isToday ? 'today' : ''}">
+      <div class="cal-day-number">${day}</div>
+      ${dayEvents.slice(0, 3).map(e =>
+        `<span class="cal-event-dot cat-${e.category}" onclick="openEventModal('${e.id}')" title="${escapeHtml(e.name)}">${escapeHtml(e.name)}</span>`
+      ).join('')}
+      ${dayEvents.length > 3 ? `<span style="font-size:10px;color:var(--text-muted)">+${dayEvents.length - 3} more</span>` : ''}
+    </div>`;
+  }
+
+  // Next month padding
+  const totalCells = startDow + daysInMonth;
+  const remaining = 7 - (totalCells % 7);
+  if (remaining < 7) {
+    for (let i = 1; i <= remaining; i++) {
+      html += `<div class="cal-day other-month"><div class="cal-day-number">${i}</div></div>`;
+    }
+  }
+
+  document.getElementById('calendar-grid').innerHTML = html;
+}
+
+// ---- ATTENDANCE ----
+function toggleAttendance(eventId, person) {
+  if (!state.attendance[eventId]) {
+    state.attendance[eventId] = { danielle: false, yasmeen: false };
+  }
+  state.attendance[eventId][person] = !state.attendance[eventId][person];
+  saveState();
+  renderCurrentView();
+
+  const event = state.events.find(e => e.id === eventId);
+  if (state.attendance[eventId][person] && event) {
+    showToast(`${TEAM[person].name} marked as attending "${event.name}"`);
+  }
+}
+
+// ---- VENDOR APPLICATION STATUS ----
+function toggleApplied(eventId) {
+  state.applied[eventId] = !state.applied[eventId];
+  saveState();
+  renderCurrentView();
+
+  const event = state.events.find(e => e.id === eventId);
+  if (state.applied[eventId] && event) {
+    showToast(`Marked "${event.name}" as applied`);
+  }
+}
+
+// ---- GOOGLE CALENDAR ----
+function createGoogleCalendarUrl(event, email) {
+  const start = new Date(event.startDate);
+  const end = event.endDate ? new Date(event.endDate) : new Date(start);
+  // If same day, set end to end of day
+  if (start.toDateString() === end.toDateString()) {
+    end.setHours(23, 59, 0, 0);
+  }
+
+  const formatGCalDate = (d) => {
+    return d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+  };
+
+  const params = new URLSearchParams({
+    action: 'TEMPLATE',
+    text: event.name,
+    dates: `${formatGCalDate(start)}/${formatGCalDate(end)}`,
+    details: `${event.description || ''}${event.url ? '\n\nEvent Link: ' + event.url : ''}\n\nCategory: ${event.category}\nTracked by Rooted Broth Event Tracker`,
+    location: event.location,
+    add: email
+  });
+
+  return `https://calendar.google.com/calendar/render?${params.toString()}`;
+}
+
+function addToCalendar(eventId, person) {
+  const event = state.events.find(e => e.id === eventId);
+  if (!event) return;
+  const url = createGoogleCalendarUrl(event, TEAM[person].email);
+  window.open(url, '_blank');
+  showToast(`Opening Google Calendar for ${TEAM[person].name}...`);
+}
+
+function exportAllToCalendar() {
+  const attendingEvents = state.events.filter(e => {
+    const a = state.attendance[e.id];
+    return a && (a.danielle || a.yasmeen);
+  });
+
+  if (!attendingEvents.length) {
+    showToast('No events marked as attending. Mark some events first!');
+    return;
+  }
+
+  // Open calendar links for each attending event
+  let count = 0;
+  attendingEvents.forEach((event, i) => {
+    const att = state.attendance[event.id];
+    setTimeout(() => {
+      if (att.danielle) {
+        window.open(createGoogleCalendarUrl(event, TEAM.danielle.email), '_blank');
+        count++;
+      }
+    }, i * 800);
+    setTimeout(() => {
+      if (att.yasmeen) {
+        window.open(createGoogleCalendarUrl(event, TEAM.yasmeen.email), '_blank');
+        count++;
+      }
+    }, i * 800 + 400);
+  });
+
+  showToast(`Syncing ${attendingEvents.length} events to Google Calendar...`);
+}
+
+// ---- EVENT MODAL ----
+function openEventModal(eventId) {
+  const event = state.events.find(e => e.id === eventId);
+  if (!event) return;
+
+  const att = state.attendance[event.id] || { danielle: false, yasmeen: false };
+  const isApplied = state.applied[event.id] || false;
+  const showApplied = event.category === 'market' || event.category === 'popup';
+  const categoryLabels = {
+    networking: 'Networking', market: 'Market / Fair', expo: 'Expo / Trade Show',
+    pitch: 'Pitch Competition', conference: 'Conference', popup: 'Pop-up'
+  };
+  const forLabels = { 'rooted-broth': 'Rooted Broth', personal: 'Personal/Networking', both: 'Both' };
+
+  document.getElementById('modal-body').innerHTML = `
+    <div class="event-card-tags" style="margin-bottom:12px">
+      <span class="tag tag-${event.category}">${categoryLabels[event.category] || event.category}</span>
+      <span class="tag-for">${forLabels[event.for] || event.for}</span>
+      ${event.recurring ? `<span class="tag-for">${event.recurring}</span>` : ''}
+      ${isApplied ? '<span class="tag" style="background:var(--blue-bg);color:var(--blue);">Applied</span>' : ''}
+    </div>
+    <h2 class="modal-event-name">${escapeHtml(event.name)}</h2>
+
+    <div class="modal-section">
+      <h4>Date</h4>
+      <p>${formatDate(event.startDate, event.endDate)}</p>
+    </div>
+
+    <div class="modal-section">
+      <h4>Location</h4>
+      <p>${escapeHtml(event.location)}</p>
+    </div>
+
+    ${event.cost ? `<div class="modal-section"><h4>Cost</h4><p>${escapeHtml(event.cost)}</p></div>` : ''}
+    ${event.deadline ? `<div class="modal-section"><h4>Application Deadline</h4><p>${formatDate(event.deadline)}</p></div>` : ''}
+
+    <div class="modal-section">
+      <h4>Description</h4>
+      <p>${escapeHtml(event.description)}</p>
+    </div>
+
+    ${event.url ? `
+      <a class="modal-link-btn" href="${event.url}" target="_blank" rel="noopener">
+        &#128279; Sign Up / Learn More
+      </a>
+    ` : ''}
+
+    <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
+      ${att.danielle ? `<a class="modal-gcal-btn" onclick="addToCalendar('${event.id}','danielle')" style="cursor:pointer">&#128197; Add to Danielle's Calendar</a>` : ''}
+      ${att.yasmeen ? `<a class="modal-gcal-btn" onclick="addToCalendar('${event.id}','yasmeen')" style="cursor:pointer">&#128197; Add to Yasmeen's Calendar</a>` : ''}
+    </div>
+
+    <div class="modal-attend-section" style="margin-top:24px">
+      ${showApplied ? `
+        <button class="modal-attend-btn applied-btn-modal ${isApplied ? 'active' : ''}" onclick="toggleApplied('${event.id}');openEventModal('${event.id}')">
+          ${isApplied ? '&#9989; Applied' : '&#128221; Mark as Applied'}
+        </button>
+      ` : ''}
+      <button class="modal-attend-btn ${att.danielle ? 'active' : ''}" onclick="toggleAttendance('${event.id}','danielle');openEventModal('${event.id}')">
+        <span style="display:inline-block;width:20px;height:20px;border-radius:50%;background:${TEAM.danielle.color};color:white;font-size:11px;text-align:center;line-height:20px;">D</span>
+        ${att.danielle ? 'Danielle Going' : 'Danielle Attend'}
+      </button>
+      <button class="modal-attend-btn ${att.yasmeen ? 'active' : ''}" onclick="toggleAttendance('${event.id}','yasmeen');openEventModal('${event.id}')">
+        <span style="display:inline-block;width:20px;height:20px;border-radius:50%;background:${TEAM.yasmeen.color};color:white;font-size:11px;text-align:center;line-height:20px;">Y</span>
+        ${att.yasmeen ? 'Yasmeen Going' : 'Yasmeen Attend'}
+      </button>
+    </div>
+
+    <div style="margin-top:20px">
+      <h4 style="font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-muted);margin-bottom:6px;font-weight:600;">Notes</h4>
+      <textarea id="event-notes-${event.id}" style="width:100%;background:var(--bg-input);border:1px solid var(--border);color:var(--text);padding:10px;border-radius:8px;font-size:13px;font-family:inherit;resize:vertical;min-height:60px;"
+        placeholder="Add notes about this event..."
+        oninput="saveEventNote('${event.id}', this.value)">${escapeHtml(state.notes[event.id] || '')}</textarea>
+    </div>
+  `;
+  document.getElementById('event-modal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('event-modal').classList.remove('open');
+}
+
+function saveEventNote(eventId, text) {
+  state.notes[eventId] = text;
+  saveState();
+}
+
+// ---- ADD EVENT ----
+function handleAddEvent(e) {
+  e.preventDefault();
+  const form = e.target;
+  const data = new FormData(form);
+
+  const newEvent = {
+    id: 'user-' + Date.now(),
+    name: data.get('name'),
+    category: data.get('category'),
+    startDate: data.get('startDate'),
+    endDate: data.get('endDate') || data.get('startDate'),
+    location: data.get('location'),
+    region: data.get('region'),
+    url: data.get('url') || '',
+    description: data.get('description') || '',
+    for: data.get('for'),
+    cost: data.get('cost') || '',
+    deadline: data.get('deadline') || '',
+    recurring: data.get('recurring') || '',
+    notes: data.get('notes') || '',
+    userAdded: true
+  };
+
+  state.events.push(newEvent);
+  saveState();
+  form.reset();
+  showToast(`"${newEvent.name}" added successfully!`);
+  switchView('events');
+}
+
+// ---- HELPERS ----
+function formatDate(start, end) {
+  const opts = { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' };
+  const s = new Date(start);
+  const formattedStart = s.toLocaleDateString('en-US', opts);
+
+  if (!end || start === end) return formattedStart;
+
+  const e = new Date(end);
+  if (s.getMonth() === e.getMonth() && s.getFullYear() === e.getFullYear()) {
+    return `${s.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} - ${e.getDate()}, ${e.getFullYear()}`;
+  }
+  return `${formattedStart} - ${e.toLocaleDateString('en-US', opts)}`;
+}
+
+function escapeHtml(str) {
+  if (!str) return '';
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+function showToast(message) {
+  const toast = document.getElementById('toast');
+  toast.textContent = message;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+// ---- DISCOVER PANEL ----
+function openDiscoverPanel() {
+  document.getElementById('discover-panel').classList.add('open');
+  document.getElementById('discover-overlay').classList.add('open');
+}
+
+function closeDiscoverPanel() {
+  document.getElementById('discover-panel').classList.remove('open');
+  document.getElementById('discover-overlay').classList.remove('open');
+}
+
+// Close sidebar on outside click (mobile)
+document.addEventListener('click', (e) => {
+  const sidebar = document.getElementById('sidebar');
+  if (sidebar.classList.contains('open') && !sidebar.contains(e.target) && !e.target.closest('.menu-toggle')) {
+    sidebar.classList.remove('open');
+  }
+});
+
+// Keyboard shortcut: Escape to close modal/panels
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closeModal();
+    closeDiscoverPanel();
+  }
+});
+
+// Initialize
+document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
